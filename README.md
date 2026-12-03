@@ -1,213 +1,351 @@
-Projeto: Sistema de Gerenciamento de Pets – PetHouse
+# PetHouse
 
-1. Contextualização
+Sistema de gerenciamento de animais para uma creche: cadastro, listagem, visualização, edição e exclusão de animais, com busca dinâmica, validações e persistência em SQLite.
 
-Imagine que você foi contratado para desenvolver um sistema para uma creche de animais chamada PetHouse.
+---
 
-Atualmente, a empresa realiza o controle dos animais cadastrados por meio de planilhas e anotações manuais. Esse processo dificulta a consulta de informações, atualização de cadastros e organização dos dados.
+## Sumário
 
-Para solucionar esse problema, a empresa precisa de um sistema de gerenciamento de animais, permitindo que seus funcionários realizem operações de cadastro, consulta, edição e exclusão.
+- [Tecnologias](#tecnologias)
+- [Funcionalidades](#funcionalidades)
+- [Requisitos](#requisitos)
+- [Instalação](#instalação)
+- [Banco de dados: migrations e seeds](#banco-de-dados-migrations-e-seeds)
+- [Login e usuários](#login-e-usuários)
+- [Backup do banco](#backup-do-banco)
+- [Como iniciar o servidor](#como-iniciar-o-servidor)
+- [Testes](#testes)
+- [Docker](#docker)
+- [Rotas](#rotas)
+- [Estrutura do projeto](#estrutura-do-projeto)
+- [Variáveis de ambiente](#variáveis-de-ambiente)
+- [Observações](#observações)
 
-2. Objetivo
+---
 
-Desenvolver uma aplicação web monolítica para gerenciamento dos animais cadastrados na PetHouse, contemplando as operações básicas de um CRUD (Create, Read, Update e Delete).
+## Tecnologias
 
-3. Funcionalidades obrigatórias
+| Camada | Tecnologia | Função |
+|---|---|---|
+| Servidor | **Node.js** (22 LTS) | Ambiente de execução |
+| Framework web | **Express 5** | Rotas, middlewares e servidor HTTP |
+| Templates | **Handlebars** (`express-handlebars`) | Páginas HTML no servidor, com layout e partials |
+| Banco de dados | **SQLite 3** (`sqlite3`) | Armazenamento em arquivo local |
+| SQL | **SQL puro** | Consultas no `models/`, sem ORM |
+| Interface | **Bootstrap 5.3** | Grid, componentes e responsividade |
+| Ícones | **Bootstrap Icons** | Ícones da interface |
+| Interatividade | **HTMX 2** | Busca e paginação sem recarregar a página |
+| Fonte | **Inter** (`@fontsource/inter`) | Tipografia, servida localmente |
+| Arquitetura | **MVC** (monolito) | `models`, `views`, `controllers`, `routes` |
+| Testes | `node:assert` | Testes de banco, validação e ponta a ponta |
+| Contêiner | **Docker** / **Docker Compose** | Execução isolada e persistência do banco |
 
-3.1. Dashboard / Listagem
+Todas as bibliotecas de front-end são servidas pelo próprio sistema, então a aplicação funciona sem internet.
 
-Criar uma tela inicial que apresente os animais cadastrados.
+---
 
-A listagem deverá exibir:
+## Funcionalidades
 
-Nome do animal;
+- **Cadastro** de animais com nome, tutor, espécie, raça, porte, idade, telefone e peso.
+- **Listagem** paginada (5 por página), em cartões no celular e tabela no computador.
+- **Busca dinâmica** por nome do animal, por nome do tutor ou pelos dois, com mensagem para pesquisas sem resultado.
+- **Visualização** completa dos dados de cada animal.
+- **Edição** com o formulário preenchido.
+- **Exclusão** com tela de confirmação.
+- **Validações** de nome, tutor, telefone (DDD), idade (sem negativos), porte, peso e espécie.
+- **Login** obrigatório para acessar qualquer página do sistema.
+- **Permissões:** o *administrador* pode tudo; o *funcionário* pode consultar, cadastrar e editar, mas não excluir animais.
+- **Mensagens** de sucesso (somem sozinhas) e de erro.
+- **Tratamento de erros:** registros inexistentes retornam 404 e falhas do banco mostram uma página de erro.
 
-Nome do tutor;
+---
 
-Raça;
+## Requisitos
 
-Idade;
+Para executar localmente:
 
-Porte;
+- **Node.js 18 ou superior** (recomendado: 22 LTS)
+- **npm** (instalado junto com o Node.js)
 
-Telefone do tutor.
+Para executar com Docker:
 
-Também deverá apresentar:
+- **Docker** e **Docker Compose** (ou apenas o Docker, para a imagem sozinha)
 
-Opção para cadastrar um novo animal;
+---
 
-Opção para visualizar ou editar um cadastro;
+## Instalação
 
-Opção para excluir um cadastro;
+```bash
+# 1. Entre na pasta do projeto
+cd PetHouse
 
-Campo de pesquisa para localizar animais.
+# 2. Instale as dependências
+npm install
 
-3.2. Cadastro de animais
+# 3. Crie o banco e insira os dados de exemplo
+npm run db:reset
+```
 
-Criar um formulário com os seguintes campos:
+O `npm install` baixa as dependências listadas em `package.json`. O `sqlite3` tem um binário pré-compilado para as plataformas mais comuns. Se ele não encontrar binário para o seu sistema, o npm compila a partir do código-fonte, o que exige `python3`, `make` e `g++`.
 
-Nome do animal;
+---
 
-Nome do tutor;
+## Banco de dados: migrations e seeds
 
-Raça;
+O banco é um arquivo SQLite, por padrão em `database/pethouse.db`.
 
-Idade;
+**Migrations** são scripts SQL em `database/migrations/`, executados em ordem (`001_`, `002_`, ...). Cada arquivo roda uma única vez, e o nome dele fica registrado na tabela `migrations`. Rodar de novo não aplica nada duplicado.
 
-Porte (Pequeno, Médio ou Grande);
+**Seeds** são dados de exemplo em `database/seeds/`. Eles só são inseridos quando a tabela `animais` está vazia, para não duplicar registros.
 
-Telefone do tutor.
+| Comando | O que faz |
+|---|---|
+| `npm run db:migrate` | Aplica as migrations pendentes |
+| `npm run db:seed` | Insere os dados de exemplo, se a tabela estiver vazia |
+| `npm run db:reset` | **Apaga o banco** e refaz tudo do zero (migrations + seed) |
+| `npm run db:backup` | Cria uma cópia do banco na pasta `backups/` |
+| `npm run user:create -- <email> <senha> <nome> [admin\|funcionario]` | Cria um usuário para o login |
 
-3.3. Edição de animais
+Use `db:reset` para começar do zero. Ele apaga todos os dados do arquivo atual, inclusive os usuários.
 
-Permitir a edição de um animal já cadastrado.
+---
 
-Ao selecionar a opção de edição, os dados atuais deverão ser carregados no formulário.
+## Login e usuários
 
-Após salvar, a listagem deverá refletir as informações atualizadas.
+Todas as páginas exigem login. Não há tela de cadastro público: os usuários são criados pela linha de comando.
 
-3.4. Exclusão de animais
+| Papel | Pode |
+|---|---|
+| `admin` | Tudo, inclusive excluir animais |
+| `funcionario` | Consultar, cadastrar e editar animais. Não vê o botão Excluir e recebe 403 se tentar excluir |
 
-Permitir a exclusão de animais cadastrados.
+Criar um usuário (local):
 
-Antes de realizar a exclusão, deverá ser apresentada uma confirmação da ação.
+```bash
+npm run user:create -- maria "senha-maria" "Maria Silva" admin
+npm run user:create -- equipe "outra-senha" "Equipe" funcionario maria@creche.com.br
+```
 
-3.5. Pesquisa de animais
+O primeiro argumento é o **usuário** para entrar (3 a 30 letras, números, ponto, hífen ou sublinhado). O e-mail é opcional e, se informado, também serve para entrar. A senha precisa ter pelo menos 8 caracteres e é guardada como hash (bcrypt). Nunca fica em texto puro no banco.
 
-Implementar uma funcionalidade de pesquisa que permita localizar animais pelo nome do animal ou pelo nome do tutor.
+O login usa o cookie `pethouse.sid` (httpOnly). A sessão dura 8 horas e fica na memória do servidor: ao reiniciar o servidor, todos precisam entrar de novo. Defina `SESSION_SECRET` para que o segredo seja fixo (veja [Variáveis de ambiente](#variáveis-de-ambiente)).
 
-A pesquisa deverá atualizar os resultados sem a necessidade de recarregar a página inteira.
+---
 
-4. Regras de negócio
+## Backup do banco
 
-O nome do animal é obrigatório.
+```bash
+npm run db:backup
+```
 
-O nome do tutor é obrigatório.
+O comando cria `backups/pethouse-<data-e-hora>.db`, usando `VACUUM INTO`, que gera uma cópia consistente mesmo com o servidor no ar. São mantidos os **14 backups mais recentes**; os mais antigos são apagados automaticamente.
 
-O telefone do tutor é obrigatório.
+Para backup diário automático, use o cron do sistema. Exemplo, todo dia às 3h, com Docker:
 
-A idade não pode ser negativa.
+```cron
+0 3 * * * cd /caminho/para/PetHouse && docker compose exec -T pethouse node database/cli.js backup
+```
 
-Não deve ser possível salvar cadastros com informações obrigatórias inválidas.
+No Docker, os backups ficam no volume `pethouse-backups` (`/app/backups` dentro do contêiner). Para copiar um backup para o computador:
 
-Cada animal deverá possuir um identificador único.
+```bash
+docker compose cp pethouse:/app/backups ./backups-copia
+```
 
-Após uma edição, as informações atualizadas deverão aparecer na listagem.
+> Guarde os backups em outro lugar além da mesma máquina. Um backup na mesma máquina não protege contra perda do equipamento.
 
-Após uma exclusão, o animal deverá deixar de aparecer na listagem.
+O servidor aplica as migrations pendentes sempre que inicia. Os dados de exemplo não são inseridos automaticamente pelo servidor.
 
-A pesquisa deverá considerar tanto o nome do animal quanto o nome do tutor.
+---
 
-O sistema deverá tratar situações em que nenhum animal seja encontrado.
+## Como iniciar o servidor
 
-5. Tecnologias obrigatórias
+```bash
+npm start
+```
 
-O projeto deverá ser desenvolvido utilizando as seguintes tecnologias:
+Depois, acesse **http://localhost:3000** no navegador.
 
-Tecnologia
+Para usar outra porta:
 
-Aplicação
+```bash
+PORT=8080 npm start
+```
 
-Node.js + Express.js
+---
 
-Backend e servidor
+## Testes
 
-SQLite3
+```bash
+npm test
+```
 
-Banco de dados
+O comando roda três suítes, em sequência:
 
-Handlebars (HBS)
+| Suíte | Arquivo | O que cobre |
+|---|---|---|
+| Banco de dados | `database/test.js` | Migrations, seeds, consultas, buscas, paginação, inserção, atualização, exclusão e restrições |
+| Validação | `test/validacao.js` | Regras de nome, tutor, telefone, idade, porte, peso e espécie |
+| Ponta a ponta | `test/e2e.js` | Sobe o servidor com um banco temporário e testa as telas e rotas pelo HTTP |
 
-Template engine
+Os testes não alteram o banco real: a suíte de ponta a ponta usa um arquivo temporário, que é apagado ao final.
 
-MVC
+---
 
-Padrão arquitetural
+## Docker
 
-Bootstrap 5
+### Com Docker Compose (recomendado)
 
-Estilização da interface
+Antes de subir, crie o arquivo `.env` a partir do modelo e defina o segredo da sessão:
 
-HTMX
+```bash
+cp .env.example .env
+# edite .env e troque SESSION_SECRET por um valor longo e aleatório
+```
 
-Requisições e atualização dinâmica de conteúdo
+O Compose se recusa a iniciar sem `SESSION_SECRET`. O `.env` não vai para o Git nem para a imagem.
 
-SQL puro
+```bash
+docker compose up -d --build
+```
 
-Criação e evolução do banco através de migrations
+Acesse **http://localhost:3000**.
 
-Docker
+Na primeira execução, o contêiner aplica as migrations e insere os dados de exemplo. Nas execuções seguintes, ele só aplica migrations pendentes e mantém os dados existentes, graças ao volume `pethouse-data`.
 
-Opcional
+**Crie o primeiro administrador** (uma vez, depois que o contêiner estiver no ar):
 
-Observações técnicas:
+```bash
+docker compose exec pethouse node database/cli.js criar-usuario maria "senha-forte" "Maria Silva" admin
+```
 
-A aplicação deverá seguir uma arquitetura monolítica.
+Comandos úteis:
+
+```bash
+docker compose logs -f                                # acompanhar os logs
+docker compose exec pethouse node database/cli.js backup   # backup manual
+docker compose down              # parar o contêiner (os dados ficam no volume)
+docker compose down -v           # parar e APAGAR os dados e os backups dos volumes
+```
+
+### Só com Docker
 
-A organização deverá respeitar a separação entre Models, Views e Controllers.
+```bash
+docker build -t pethouse .
+docker run -d -p 3000:3000 \
+  -e SESSION_SECRET="troque-por-um-valor-longo" \
+  -v pethouse-data:/app/data -v pethouse-backups:/app/backups \
+  --name pethouse pethouse
+```
+
+### O que a imagem faz
+
+- Usa `node:22-trixie-slim` e instala só as dependências de produção (`npm ci --omit=dev`).
+- Roda com o usuário não-root `node`.
+- Guarda o banco em `/app/data/pethouse.db` e os backups em `/app/backups`, ambos em volumes.
+
+---
 
-As páginas deverão utilizar Handlebars com reutilização de layouts e partials.
+## Rotas
 
-As operações de banco de dados deverão utilizar SQL puro, sem ORM.
+| Método | Rota | Descrição |
+|---|---|---|
+| `GET` | `/login` | Tela de login |
+| `POST` | `/login` | Entra no sistema (401 com senha errada) |
+| `POST` | `/logout` | Encerra a sessão |
+| `GET` | `/` | Página inicial: resumo, lista, busca e paginação (`?q=`, `?campo=todos\|nome\|tutor`, `?pagina=`) |
+| `GET` | `/sobre` | Página Sobre |
+| `GET` | `/animais` | Redireciona para `/` |
+| `GET` | `/animais/novo` | Formulário de cadastro |
+| `POST` | `/animais` | Cadastra um animal |
+| `GET` | `/animais/:id` | Visualização dos dados |
+| `GET` | `/animais/:id/editar` | Formulário de edição |
+| `POST` | `/animais/:id/editar` | Salva a edição |
+| `GET` | `/animais/:id/excluir` | Tela de confirmação da exclusão |
+| `POST` | `/animais/:id/excluir` | Exclui o animal (**somente administrador**) |
 
-As migrations deverão ser implementadas utilizando arquivos SQL.
+Quando a requisição vem do HTMX (busca e paginação), a rota `/` responde só com a tabela, sem a página inteira.
 
-Deverá existir um processo de seed para popular o banco com dados de exemplo.
+---
 
-O HTMX deverá ser utilizado para realizar atualizações parciais da interface, evitando recarregamentos completos desnecessários.
+## Estrutura do projeto
 
-6. Banco de dados
+```
+PetHouse/
+├── server.js                  # Ponto de entrada: Express, Handlebars, rotas e tratamento de erros
+├── package.json
+├── Dockerfile                 # Imagem de produção
+├── docker-compose.yml         # Execução com volume para o banco
+├── .dockerignore / .gitignore
+│
+├── controllers/               # Regras de negócio e validação
+│   ├── animalController.js    # Cadastro, visualização, edição e exclusão
+│   └── homeController.js      # Página inicial: resumo, busca e paginação
+│
+├── models/
+│   └── Animal.js              # Consultas SQL da tabela de animais
+│
+├── routes/
+│   ├── index.js               # Rota da página inicial
+│   └── animais.js             # Rotas de /animais
+│
+├── views/                     # Templates Handlebars
+│   ├── layouts/main.handlebars        # Layout: sidebar, topbar e avisos
+│   ├── partials/                      # Trechos reutilizáveis
+│   │   ├── sidebar.handlebars         # Menu lateral
+│   │   ├── tabela-animais.handlebars  # Cartões (celular) e tabela (computador)
+│   │   └── paw.handlebars             # Ícone da patinha
+│   ├── dashboard.handlebars           # Página inicial
+│   ├── animais/
+│   │   ├── detalhe.handlebars
+│   │   ├── form.handlebars            # Cadastro e edição
+│   │   └── excluir.handlebars
+│   ├── erro.handlebars                # Erros inesperados
+│   └── not-found.handlebars           # Página 404
+│
+├── database/
+│   ├── config.js              # Caminhos e arquivo do banco
+│   ├── index.js               # Conexão SQLite, migrations, seeds e backup
+│   ├── cli.js                 # Comandos migrate, seed, reset, backup e criar-usuario
+│   ├── test.js                # Testes do banco
+│   ├── migrations/            # Scripts de criação de tabelas (SQL)
+│   │   ├── 001_create_animais.sql
+│   │   └── 002_create_usuarios.sql
+│   ├── seeds/                 # Dados de exemplo (SQL)
+│   │   └── 001_animais.sql
+│   └── pethouse.db            # Banco (criado ao executar, fora do Git)
+│
+├── public/                    # Arquivos servidos diretamente
+│   ├── css/style.css          # Estilos do PetHouse
+│   ├── js/app.js              # Script global (avisos automáticos)
+│   └── img/                   # Logo, ilustrações e fotos de exemplo
+│
+└── test/
+    ├── validacao.js           # Testes de validação
+    └── e2e.js                 # Testes ponta a ponta
+```
 
-Criar a estrutura necessária para armazenar os animais cadastrados.
+As bibliotecas de front-end (Bootstrap, Bootstrap Icons, HTMX e Inter) ficam em `node_modules/` e são servidas em `/vendor/...`.
 
-A estrutura deverá ser criada por meio de migrations SQL.
+---
 
-Também deverá ser disponibilizado um seed contendo exemplos de registros para facilitar a validação da aplicação.
+## Variáveis de ambiente
 
-Os dados de exemplo deverão contemplar diferentes portes, raças e idades.
+| Variável | Padrão | Descrição |
+|---|---|---|
+| `PORT` | `3000` | Porta do servidor HTTP |
+| `DB_FILE` | `database/pethouse.db` | Caminho do arquivo SQLite |
+| `SESSION_SECRET` | aleatório a cada início | Segredo que assina os cookies de sessão. **Defina sempre em produção** (no Docker é obrigatório) |
+| `SESSION_SECURE` | `false` | Use `true` somente atrás de HTTPS, para o cookie só trafegar em conexão segura |
+| `BACKUP_DIR` | `backups/` | Pasta onde o `db:backup` grava as cópias |
+| `NODE_ENV` | — | Use `production` para cache de templates (já definido na imagem Docker) |
 
-7. Organização do projeto
+Use o arquivo `.env` (modelo em `.env.example`) para guardar esses valores. O `.env` é ignorado pelo Git.
 
-O projeto deverá possuir uma estrutura organizada, respeitando o padrão MVC.
+---
 
-A separação de responsabilidades deverá contemplar:
+## Observações
 
-Models: acesso e manipulação dos dados no banco.
-
-Views: templates Handlebars, layouts e partials.
-
-Controllers: tratamento das requisições e regras de negócio.
-
-Routes: definição dos endpoints da aplicação.
-
-Database: conexão, migrations e seeds.
-
-A estrutura interna poderá ser organizada conforme a decisão técnica do desenvolvedor, desde que respeite os princípios de separação de responsabilidades.
-
-8. Utilização de inteligência artificial
-
-A utilização de ferramentas de inteligência artificial está permitida durante todo o desenvolvimento.
-
-Entretanto, o desenvolvedor deverá compreender a solução implementada e conseguir explicar as decisões técnicas, a estrutura do projeto e as funcionalidades desenvolvidas.
-
-9. Entrega
-
-Ao finalizar o teste, disponibilizar:
-
-Código-fonte do projeto;
-
-Arquivos SQL das migrations;
-
-Arquivos de seed;
-
-Arquivo README com instruções para instalação e execução;
-
-Arquivo Dockerfile e/ou Docker Compose, caso opte por utilizar Docker.
-
-10. Prazo
-
-Tempo sugerido: 4 a 5 horas.
-
-O foco principal do teste é avaliar interpretação de requisitos, raciocínio lógico, organização de código, domínio das tecnologias propostas e capacidade de resolver problemas.
-
-Boa sorte!
+- **Vulnerabilidade conhecida:** `npm audit` aponta 1 vulnerabilidade de severidade alta no pacote `tar`, usado na instalação do `sqlite3`. Ela afeta o processo de instalação, não a execução da aplicação. Corrigi-la pode exigir trocar a versão do `sqlite3`.
+- **Layout:** a interface segue o mockup de referência, com sidebar fixa no computador e menu lateral deslizante no celular.
+- **Dados de exemplo:** os nomes, tutores e telefones da seed são fictícios.
