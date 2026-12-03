@@ -1,0 +1,1735 @@
+/* ---------- Fonte Inter (servida localmente) ---------- */
+@font-face { font-family: 'Inter'; font-weight: 400; font-display: swap; src: url('/vendor/inter/inter-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 500; font-display: swap; src: url('/vendor/inter/inter-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 600; font-display: swap; src: url('/vendor/inter/inter-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 700; font-display: swap; src: url('/vendor/inter/inter-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 800; font-display: swap; src: url('/vendor/inter/inter-latin-800-normal.woff2') format('woff2'); }
+
+/* ---------- Cores do PetHouse (medidas do mockup) ---------- */
+:root {
+  --pet-side-1: #483487;
+  --pet-side-2: #3c3176;
+  --pet-accent: #6440b2;
+  --pet-primary: #4b3191;
+  --pet-primary-hover: #3d2777;
+  --pet-search: #6742b6;
+  --pet-head: #eae5f9;
+  --pet-text: #302c43;
+  --pet-muted: #6b6785;
+  --pet-bg: #f8f7fd;
+  --pet-border: #ecebf5;
+  --pet-view: #1c7efd;
+  --pet-edit: #fdba31;
+  --pet-delete: #e33946;
+  --pet-grande: #6ba6fd;
+  --pet-pequeno: #51b355;
+  --pet-medio: #feb75f;
+
+  /* Superfícies e textos (trocados no tema escuro) */
+  --pet-surface: #ffffff;
+  --pet-surface-2: #f4f2fb;
+  --pet-input-border: #cfcae3;
+  --pet-table-border: #efedf7;
+  --pet-initials-bg: #e4dcf7;
+  --pet-initials-text: #483487;
+  --pet-banner-bg: #f1edfc;
+  --pet-banner-desk-bg: #dcd4f8;
+  --pet-hero-bg: linear-gradient(90deg, #feebd3 0%, #eee5fc 55%, #e6defb 100%);
+  --pet-hero-title: #0f0c2a;
+  --pet-hero-text: #483487;
+  --pet-icon: #4b3191;
+  --pet-link: #4b3191;
+  --pet-link-hover: #3d2777;
+
+  /* Faz os componentes do Bootstrap usarem o roxo do PetHouse */
+  --bs-primary: #4b3191;
+  --bs-primary-rgb: 75, 49, 145;
+}
+
+/* Tema escuro: mesmas variáveis com outros valores */
+html[data-bs-theme="dark"] {
+  --pet-bg: #15132a;
+  --pet-surface: #1f1c33;
+  --pet-surface-2: #2a2648;
+  --pet-head: #2a2648;
+  --pet-text: #ece9f7;
+  --pet-muted: #aaa5c4;
+  --pet-border: #36315a;
+  --pet-input-border: #4d4670;
+  --pet-table-border: #2e2a4a;
+  --pet-initials-bg: #33295e;
+  --pet-initials-text: #d9d0f7;
+  --pet-banner-bg: #29224a;
+  --pet-banner-desk-bg: #29224a;
+  --pet-hero-bg: linear-gradient(90deg, #2d2442 0%, #251e3c 55%, #211b36 100%);
+  --pet-hero-title: #f4f1ff;
+  --pet-hero-text: #cfc6ef;
+  --pet-icon: #b9a6f5;
+  --pet-link: #b9a6f5;
+  --pet-link-hover: #d3c5fb;
+}
+
+/* Títulos: Nunito (arredondada, mais amigável). Texto e interface continuam em Inter. */
+@font-face { font-family: 'Nunito'; font-weight: 700; font-display: swap; src: url('/vendor/nunito/nunito-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Nunito'; font-weight: 800; font-display: swap; src: url('/vendor/nunito/nunito-latin-800-normal.woff2') format('woff2'); }
+
+h1, h2, h3, .pet-card-title {
+  font-family: 'Nunito', 'Inter', system-ui, sans-serif;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--pet-bg);
+  color: var(--pet-text);
+}
+
+/* ---------- Estrutura: sidebar + conteúdo ---------- */
+.pet-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.pet-side {
+  background: linear-gradient(180deg, var(--pet-side-1) 0%, var(--pet-side-2) 100%);
+  color: #fff;
+  width: 260px;
+}
+
+.pet-sidebar-desk {
+  flex-shrink: 0;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.pet-logo {
+  width: 170px;
+  display: block;
+  margin: 22px auto 6px;
+}
+
+/* Tela de login: fundo roxo da barra lateral; o bloco do logo se funde com ele */
+.pet-auth-body {
+  background: linear-gradient(180deg, var(--pet-side-1) 0%, var(--pet-side-2) 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.pet-auth-body > main {
+  flex: 1;
+}
+
+.pet-login-brand {
+  background: transparent;
+  padding: 0;
+}
+
+/* Logo menor na tela de login: o formulário cabe sem rolar */
+.pet-login-brand .pet-logo {
+  margin: 0 auto;
+  width: 150px;
+}
+
+/* Campos com ícone à esquerda (usuário e senha) */
+.pet-input-wrap {
+  position: relative;
+}
+
+.pet-input-wrap > i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--pet-muted);
+  font-size: 1.05rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Idioma e tema sobre o roxo da tela de login: textos e bordas claros */
+.pet-auth-body .pet-idioma-btn,
+.pet-auth-body .pet-tema-toggle {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.pet-auth-body .pet-idioma-btn:hover,
+.pet-auth-body .pet-tema-toggle:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.pet-auth-body .pet-tema-toggle i {
+  color: #fff !important;
+}
+
+/* Patinha branca dentro do botão Entrar */
+.btn-pet-primary .paw-btn {
+  width: 18px;
+  height: 18px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.pet-tema-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tela de login no tema escuro: fundo mais escuro que o da barra lateral */
+html[data-bs-theme="dark"] .pet-auth-body {
+  background: linear-gradient(180deg, #1f1838 0%, #14102a 100%);
+}
+
+/* Seletor de idioma e botão de tema (topo e login) */
+/* Botão de idioma: bandeira + sigla, com menu animado */
+.pet-idioma-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 96px;
+  font-weight: 600;
+  color: var(--pet-text);
+}
+
+.pet-idioma-btn::after {
+  margin-left: 2px;
+}
+
+.pet-bandeira {
+  width: 22px;
+  height: 15px;
+  border-radius: 3px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(48, 44, 67, 0.2);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.pet-idioma-btn:hover .pet-bandeira,
+.pet-idioma-btn[aria-expanded="true"] .pet-bandeira {
+  animation: pet-balancar 0.6s ease-in-out;
+}
+
+/* Menu desliza para baixo ao abrir */
+.pet-idioma-menu.show {
+  animation: pet-abrir 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  padding: 6px;
+  border-radius: 12px;
+  min-width: 190px;
+}
+
+.pet-idioma-menu .dropdown-item {
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.pet-idioma-menu .dropdown-item:hover {
+  transform: translateX(3px);
+}
+
+.pet-idioma-menu .dropdown-item.active {
+  background: var(--pet-primary);
+  color: #fff;
+}
+
+.pet-idioma-menu .dropdown-item:hover .pet-bandeira {
+  animation: pet-balancar 0.6s ease-in-out;
+}
+
+/* Clique: a opção ou o botão de tema dá um pulo antes da página recarregar */
+.pet-girar {
+  animation: pet-pulo 0.32s ease-out;
+}
+
+@keyframes pet-abrir {
+  from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pet-balancar {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg) scale(1.12); }
+  75% { transform: rotate(8deg) scale(1.12); }
+}
+
+@keyframes pet-pulo {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.88); }
+  100% { transform: scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-bandeira,
+  .pet-idioma-menu.show,
+  .pet-girar,
+  .pet-idioma-menu .dropdown-item {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.pet-prefs .pet-tema-toggle {
+  color: var(--pet-text);
+}
+
+/* Texto do rodapé da barra lateral quando o idioma não é português */
+.pet-tagline-texto {
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: 8px 0 0;
+}
+
+.pet-nav {
+  margin-top: 18px;
+}
+
+.pet-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 18px;
+  margin: 0 14px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.pet-nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.pet-nav-link.active {
+  background: var(--pet-accent);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.pet-nav-link i {
+  font-size: 1.1rem;
+  width: 22px;
+  text-align: center;
+}
+
+/* Patinha do item "Animais" (mesmo tamanho dos outros ícones) */
+.pet-nav-link .pet-nav-paw {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: #fff;
+}
+
+.pet-side-foot {
+  margin-top: auto;
+  padding: 0 18px 20px;
+  text-align: center;
+}
+
+.pet-side-foot .pets {
+  width: 100%;
+  max-width: 262px;
+  display: block;
+  margin: 0 auto;
+}
+
+.pet-side-foot .tagline {
+  width: 190px;
+  display: block;
+  margin: 4px auto 0;
+}
+
+.pet-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pet-topbar {
+  background: var(--pet-surface);
+  border-bottom: 1px solid var(--pet-border);
+  height: 74px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 12px;
+}
+
+.pet-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.pet-user .bi-person-circle {
+  font-size: 1.9rem;
+  color: var(--pet-icon);
+}
+
+.pet-content {
+  padding: 24px 28px;
+}
+
+/* Aviso flutuante (mensagens de sucesso e erro) */
+.pet-toast {
+  position: fixed;
+  top: 88px;
+  right: 24px;
+  z-index: 1080;
+  min-width: 280px;
+  max-width: 420px;
+  box-shadow: 0 10px 30px rgba(48, 44, 67, 0.18);
+}
+
+/* ---------- Banner de boas-vindas ---------- */
+.pet-hero {
+  background: var(--pet-hero-bg);
+  border-radius: 16px;
+  padding: 26px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Conteúdo sempre por cima das patinhas decorativas */
+.pet-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Patinhas decorativas no lado direito, bem suaves */
+.pet-hero::before,
+.pet-hero::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.12;
+}
+
+.pet-hero::before {
+  width: 220px;
+  height: 220px;
+  right: 40px;
+  top: -40px;
+  transform: rotate(18deg);
+  animation: pet-patinha-balancar-a 7s ease-in-out infinite;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234b3191'%3E%3Cellipse cx='4.5' cy='10.5' rx='2' ry='2.5'/%3E%3Cellipse cx='9' cy='5.5' rx='2' ry='2.5'/%3E%3Cellipse cx='15' cy='5.5' rx='2' ry='2.5'/%3E%3Cellipse cx='19.5' cy='10.5' rx='2' ry='2.5'/%3E%3Cpath d='M12 11c-3.3 0-7 4.3-7 7.3 0 1.9 1.4 2.7 3.1 2.7 1.7 0 2.5-.9 3.9-.9s2.2.9 3.9.9c1.7 0 3.1-.8 3.1-2.7 0-3-3.7-7.3-7-7.3z'/%3E%3C/svg%3E");
+}
+
+.pet-hero::after {
+  width: 110px;
+  height: 110px;
+  right: 190px;
+  bottom: -18px;
+  transform: rotate(-14deg);
+  animation: pet-patinha-balancar-b 8s ease-in-out infinite;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234b3191'%3E%3Cellipse cx='4.5' cy='10.5' rx='2' ry='2.5'/%3E%3Cellipse cx='9' cy='5.5' rx='2' ry='2.5'/%3E%3Cellipse cx='15' cy='5.5' rx='2' ry='2.5'/%3E%3Cellipse cx='19.5' cy='10.5' rx='2' ry='2.5'/%3E%3Cpath d='M12 11c-3.3 0-7 4.3-7 7.3 0 1.9 1.4 2.7 3.1 2.7 1.7 0 2.5-.9 3.9-.9s2.2.9 3.9.9c1.7 0 3.1-.8 3.1-2.7 0-3-3.7-7.3-7-7.3z'/%3E%3C/svg%3E");
+}
+
+/* Patinhas do banner balançam devagar, com ritmos diferentes */
+@keyframes pet-patinha-balancar-a {
+  0%, 100% { transform: rotate(18deg) translateY(0); }
+  50% { transform: rotate(24deg) translateY(-10px); }
+}
+
+@keyframes pet-patinha-balancar-b {
+  0%, 100% { transform: rotate(-14deg) translateY(0); }
+  50% { transform: rotate(-20deg) translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-hero::before,
+  .pet-hero::after {
+    animation: none;
+  }
+}
+
+/* ---------- Assistente flutuante ---------- */
+.pet-assistente {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1040;
+}
+
+.pet-assistente-botao {
+  width: 60px;
+  height: 60px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pet-link);
+  color: #fff;
+  font-size: 1.6rem;
+  box-shadow: 0 10px 24px rgba(31, 22, 64, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: pet-assistente-flutuar 3s ease-in-out infinite;
+  transition: transform 0.15s ease;
+}
+
+.pet-assistente-botao:hover,
+.pet-assistente-botao:focus-visible {
+  transform: scale(1.06);
+}
+
+.pet-assistente-painel {
+  position: absolute;
+  right: 0;
+  bottom: 74px;
+  width: min(360px, calc(100vw - 40px));
+  height: 480px;
+  max-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  background: var(--pet-surface);
+  border: 1px solid var(--pet-border);
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(31, 22, 64, 0.25);
+  overflow: hidden;
+  transform-origin: bottom right;
+  animation: pet-abrir 0.22s ease-out;
+}
+
+.pet-assistente-painel[hidden] {
+  display: none;
+}
+
+.pet-assistente-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--pet-link);
+  color: #fff;
+}
+
+.pet-assistente-mensagens {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pet-msg {
+  max-width: 85%;
+  padding: 9px 12px;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  animation: pet-abrir 0.2s ease-out;
+}
+
+.pet-msg-bot {
+  align-self: flex-start;
+  background: var(--pet-surface-2);
+  color: var(--pet-text);
+  border-bottom-left-radius: 4px;
+}
+
+.pet-msg-usuario {
+  align-self: flex-end;
+  background: var(--pet-link);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+/* Três bolinhas pulando enquanto o assistente "digita" */
+.pet-digitando {
+  display: flex;
+  gap: 4px;
+  padding: 12px 14px;
+}
+
+.pet-digitando span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pet-link);
+  opacity: 0.4;
+  animation: pet-digitando 1s ease-in-out infinite;
+}
+
+.pet-digitando span:nth-child(2) { animation-delay: 0.15s; }
+.pet-digitando span:nth-child(3) { animation-delay: 0.3s; }
+
+.pet-assistente-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 14px 10px;
+}
+
+.pet-assistente-chip {
+  border: 1px solid var(--pet-border);
+  background: var(--pet-surface);
+  color: var(--pet-link);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  transition: background-color 0.15s ease;
+}
+
+.pet-assistente-chip:hover,
+.pet-assistente-chip:focus-visible {
+  background: var(--pet-surface-2);
+}
+
+.pet-assistente-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--pet-border);
+}
+
+.pet-assistente-form .btn {
+  flex-shrink: 0;
+}
+
+@keyframes pet-assistente-flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes pet-digitando {
+  0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-assistente-botao,
+  .pet-assistente-painel,
+  .pet-msg,
+  .pet-digitando span {
+    animation: none;
+  }
+}
+
+/* Relógio da topbar (horário de São Paulo) */
+.pet-relogio {
+  align-items: center;
+  gap: 6px;
+  height: 31px;
+  padding: 0 10px;
+  border: 1px solid var(--pet-border);
+  border-radius: 8px;
+  color: var(--pet-text);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Ações do animal (detalhe): mesma altura e alinhamento; Excluir fica afastado para evitar clique acidental */
+.pet-btn-acao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  font-weight: 600;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.pet-btn-excluir {
+  margin-left: 0;
+}
+
+@media (min-width: 576px) {
+  .pet-btn-excluir {
+    margin-left: 1.5rem;
+  }
+}
+
+.pet-relogio i {
+  color: var(--pet-link);
+}
+
+.pet-relogio-data,
+.pet-relogio-sep {
+  color: var(--pet-muted, inherit);
+}
+
+/* Nome do animal na lista: link discreto que sublinha ao passar o mouse */
+.pet-nome {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pet-nome:hover,
+.pet-nome:focus-visible {
+  color: var(--pet-link);
+  text-decoration: underline;
+}
+
+/* Saudação: cada letra sobe e aparece (o JS cria um span por letra) */
+.pet-letra {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.45em);
+  animation: pet-letra-surgir 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes pet-letra-surgir {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Botão de cadastro dentro do banner */
+.pet-hero-acao {
+  padding: 0.7rem 1.2rem;
+}
+
+@media (max-width: 575.98px) {
+  .pet-hero-acao {
+    width: 100%;
+  }
+}
+
+.pet-hero .paw-lg {
+  width: 84px;
+  height: 84px;
+  color: var(--pet-icon);
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+/* Patinha animada: os dedos batem em sequência, como uma patinha andando */
+.pet-hero .paw-lg ellipse {
+  animation: pet-dedo 1.8s ease-in-out infinite;
+}
+
+.pet-hero .paw-lg ellipse:nth-child(1) { animation-delay: 0s; }
+.pet-hero .paw-lg ellipse:nth-child(2) { animation-delay: 0.2s; }
+.pet-hero .paw-lg ellipse:nth-child(3) { animation-delay: 0.4s; }
+.pet-hero .paw-lg ellipse:nth-child(4) { animation-delay: 0.6s; }
+
+.pet-hero .paw-lg path {
+  transform-origin: 12px 16px;
+  animation: pet-almofada 1.8s ease-in-out infinite;
+}
+
+/* Ao passar o mouse, a patinha dá um pulinho */
+.pet-hero .paw-lg:hover {
+  animation: pet-pulinho 0.5s ease-out;
+}
+
+@keyframes pet-dedo {
+  0%, 60%, 100% { transform: translateY(0); }
+  20% { transform: translateY(-3px); }
+}
+
+@keyframes pet-almofada {
+  0%, 60%, 100% { transform: scale(1); }
+  20% { transform: scale(1.06); }
+}
+
+@keyframes pet-pulinho {
+  0% { transform: scale(1) rotate(0deg); }
+  40% { transform: scale(1.12) rotate(-6deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-hero .paw-lg,
+  .pet-hero .paw-lg ellipse,
+  .pet-hero .paw-lg path {
+    animation: none !important;
+  }
+}
+
+.pet-hero h1 {
+  font-weight: 800;
+  font-size: 2.2rem;
+  color: var(--pet-hero-title);
+  margin: 0;
+}
+
+.pet-hero p {
+  color: var(--pet-hero-text);
+  font-size: 1.05rem;
+  margin: 4px 0 0;
+}
+
+/* ---------- Resumo (tiles) ---------- */
+.pet-stat {
+  background: var(--pet-surface);
+  border: 1px solid var(--pet-border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+}
+
+.pet-stat {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pet-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(75, 49, 145, 0.12);
+}
+
+.pet-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.pet-stat:hover .pet-stat-icon {
+  transform: scale(1.1) rotate(-8deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-stat,
+  .pet-stat-icon {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+.pet-stat-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.pet-stat-label {
+  color: var(--pet-muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Cards ---------- */
+.pet-card {
+  background: var(--pet-surface);
+  border: 1px solid var(--pet-border);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(48, 44, 67, 0.05);
+}
+
+.pet-card-title {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--pet-text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.pet-card-title .paw-sm {
+  width: 26px;
+  height: 26px;
+  color: var(--pet-icon);
+}
+
+.pet-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--pet-surface-2);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Banner: no celular mantém a proporção original (nada cortado);
+   no computador preenche a coluna ao lado dos cards */
+.pet-banner {
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--pet-banner-bg);
+}
+
+.pet-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* No computador, a foto acompanha a altura da coluna ao lado (mesma altura do card) */
+@media (min-width: 992px) {
+  .pet-banner {
+    position: relative;
+    min-height: 220px;
+    background: var(--pet-banner-desk-bg); /* cor de fundo da própria imagem, para a faixa não aparecer */
+  }
+
+  /* A versão do desktop já tem a proporção do card: a foto inteira preenche a área */
+  .pet-banner img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+
+/* ---------- Botões e busca ---------- */
+.btn-pet-primary {
+  background: var(--pet-primary);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 0.6rem 1.1rem;
+}
+
+.btn-pet-primary:hover {
+  background: var(--pet-primary-hover);
+  color: #fff;
+}
+
+.btn-pet-search {
+  background: var(--pet-search);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.btn-pet-search:hover {
+  background: var(--pet-primary-hover);
+  color: #fff;
+}
+
+/* Animação discreta dos botões "Cadastrar Novo Animal" e "Buscar" */
+.btn-pet-primary,
+.btn-pet-search {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-pet-primary:hover,
+.btn-pet-search:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(75, 49, 145, 0.25);
+}
+
+.btn-pet-primary:active,
+.btn-pet-search:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* O "+" gira ao passar o mouse no botão de cadastro */
+.btn-pet-primary .bi-plus-lg {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.btn-pet-primary:hover .bi-plus-lg {
+  transform: rotate(90deg);
+}
+
+/* A lupa balança ao passar o mouse no botão de busca */
+.btn-pet-search:hover .bi-search {
+  animation: pet-lupa 0.6s ease-in-out;
+}
+
+@keyframes pet-lupa {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-14deg); }
+  60% { transform: rotate(10deg); }
+}
+
+/* Enquanto a busca carrega: botão travado e lupa pulsando, para dar retorno ao clique */
+.btn-pet-search.htmx-request {
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.btn-pet-search.htmx-request .bi-search {
+  animation: pet-lupa-busca 0.9s ease-in-out infinite;
+}
+
+@keyframes pet-lupa-busca {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-pet-primary,
+  .btn-pet-search,
+  .btn-pet-primary .bi-plus-lg,
+  .btn-pet-search:hover .bi-search,
+  .btn-pet-search.htmx-request .bi-search {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+.pet-search-wrap {
+  position: relative;
+}
+
+.pet-search-wrap .bi-search {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--pet-muted);
+}
+
+.pet-search-input {
+  border-radius: 10px;
+  border: 1px solid var(--pet-input-border);
+  padding: 0.6rem 1rem 0.6rem 2.5rem;
+}
+
+.pet-search-input:focus {
+  border-color: var(--pet-accent);
+  box-shadow: 0 0 0 0.2rem rgba(100, 64, 178, 0.15);
+}
+
+select.pet-search-input {
+  padding-left: 1rem;
+}
+
+/* Estado de carregamento: a tabela fica levemente apagada enquanto busca ou troca de página */
+#tabela-animais {
+  transition: opacity 0.2s ease;
+}
+
+#tabela-animais.htmx-request {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* ---------- Tabela (desktop) ---------- */
+.pet-table thead th {
+  background: var(--pet-head);
+  color: var(--pet-text);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 0;
+  padding: 0.9rem 1rem;
+  white-space: nowrap;
+}
+
+.pet-table td {
+  vertical-align: middle;
+  padding: 0.75rem 1rem;
+  border-color: var(--pet-table-border);
+}
+
+.pet-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.pet-initials {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--pet-initials-bg);
+  color: var(--pet-initials-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.pet-badge {
+  display: inline-block;
+  border-radius: 8px;
+  padding: 0.35rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: #fff;
+}
+
+.pet-badge.grande { background: var(--pet-grande); }
+.pet-badge.pequeno { background: var(--pet-pequeno); }
+.pet-badge.medio { background: var(--pet-medio); color: #3b2a10; }
+
+/* Botões de ação: ícone + rótulo (rótulo some em telas médias) */
+.pet-action {
+  height: 36px;
+  min-width: 36px;
+  padding: 0 0.6rem;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin: 0 2px;
+}
+
+.pet-action:hover {
+  color: #fff;
+  filter: brightness(0.92);
+}
+
+/* Porte clicável: parece botão e abre o resumo de saúde do animal */
+.pet-porte-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(31, 22, 64, 0.12);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+/* Chip branco com o coração de saúde */
+.pet-porte-coracao {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--pet-link);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.pet-porte-coracao i {
+  display: inline-block;
+  animation: pet-coracao 1.6s ease-in-out infinite;
+}
+
+.pet-porte-btn:hover,
+.pet-porte-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(31, 22, 64, 0.2);
+  filter: brightness(1.04);
+}
+
+.pet-porte-btn:focus-visible {
+  outline: 3px solid var(--pet-link-hover, #3d2777);
+  outline-offset: 2px;
+}
+
+.pet-porte-btn:active {
+  transform: scale(0.97);
+}
+
+@keyframes pet-coracao {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.22); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+}
+
+.pet-modal-saude {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.pet-modal-saude .modal-body {
+  padding: 1.25rem 1.5rem;
+}
+
+.pet-saude-titulo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pet-text-muted, #6b6880);
+  margin-bottom: 6px;
+}
+
+/* ---------- Menu de ações (três pontinhos) ---------- */
+.pet-action-menu {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--pet-border);
+  background: var(--pet-surface);
+  color: var(--pet-text);
+  box-shadow: 0 1px 3px rgba(31, 22, 64, 0.1);
+  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pet-action-menu:hover,
+.pet-action-menu:focus-visible {
+  background: var(--pet-surface-2);
+  color: var(--pet-link);
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(31, 22, 64, 0.16);
+  filter: none;
+}
+
+.pet-action-menu:focus-visible {
+  outline: 3px solid var(--pet-link-hover, #3d2777);
+  outline-offset: 2px;
+}
+
+/* Com o menu aberto, o botão vira um disco roxo */
+.pet-action-menu[aria-expanded="true"] {
+  background: var(--pet-link);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(31, 22, 64, 0.25);
+}
+
+.pet-action-menu i {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.pet-action-menu[aria-expanded="true"] i {
+  transform: rotate(90deg);
+}
+
+/* Cartão do menu */
+.pet-acoes-menu {
+  min-width: 228px;
+  padding: 8px;
+  border: 1px solid var(--pet-border);
+  border-radius: 16px;
+  background: var(--pet-surface);
+  box-shadow: 0 18px 40px rgba(31, 22, 64, 0.22);
+  transform-origin: top right;
+  animation: pet-abrir 0.22s ease-out;
+}
+
+.pet-acoes-menu .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--pet-text);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.pet-acoes-menu .dropdown-item:hover,
+.pet-acoes-menu .dropdown-item:focus {
+  background: var(--pet-surface-2);
+  color: var(--pet-text);
+  transform: translateX(3px);
+}
+
+/* Excluir ganha um tom de alerta ao passar o mouse */
+.pet-acoes-menu .dropdown-item:has(.pet-acao-icone.delete):hover,
+.pet-acoes-menu .dropdown-item:has(.pet-acao-icone.delete):focus {
+  background: rgba(220, 53, 69, 0.1);
+  color: #b02a37;
+}
+
+.pet-acoes-menu .dropdown-divider {
+  margin: 6px 6px;
+  border-top-style: dashed;
+  opacity: 0.6;
+}
+
+/* Ícone colorido de cada ação, com anel suave e leve movimento ao passar o mouse */
+.pet-acao-icone {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: #2b2140;
+  box-shadow: 0 3px 8px rgba(31, 22, 64, 0.15);
+  transition: transform 0.18s ease;
+}
+
+.pet-acoes-menu .dropdown-item:hover .pet-acao-icone {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.pet-acao-icone.view,
+.pet-acao-icone.delete {
+  color: #fff;
+}
+
+.pet-acao-icone.view { background: var(--pet-view); }
+.pet-acao-icone.edit { background: var(--pet-edit); }
+.pet-acao-icone.delete { background: var(--pet-delete); }
+
+/* Na lista do celular, o botão de três pontinhos fica à direita, sem esticar */
+.pet-mcard-actions {
+  justify-content: flex-end;
+}
+
+.pet-mcard-actions .pet-action.pet-action-menu {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-acoes-menu,
+  .pet-acoes-menu .dropdown-item,
+  .pet-action-menu,
+  .pet-action-menu i,
+  .pet-acao-icone,
+  .pet-porte-coracao i,
+  .pet-porte-btn {
+    animation: none;
+    transition: none;
+  }
+
+  .pet-acoes-menu .dropdown-item:hover,
+  .pet-acoes-menu .dropdown-item:focus,
+  .pet-acoes-menu .dropdown-item:hover .pet-acao-icone,
+  .pet-action-menu:hover {
+    transform: none;
+  }
+}
+
+.pet-action.view { background: var(--pet-view); }
+.pet-action.delete { background: var(--pet-delete); }
+
+/* Amarelo com texto escuro: contraste adequado */
+.pet-action.edit,
+.pet-action.edit:hover {
+  background: var(--pet-edit);
+  color: #2b2140;
+}
+
+/* ---------- Cartões da lista (celular) ---------- */
+.pet-mcard {
+  background: var(--pet-surface);
+  border: 1px solid var(--pet-border);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.pet-mcard-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+.pet-mcard-info span {
+  color: var(--pet-muted);
+  font-size: 0.78rem;
+  display: block;
+}
+
+.pet-mcard-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pet-mcard-actions .pet-action {
+  flex: 1;
+  height: 38px;
+  margin: 0;
+}
+
+.pet-pagination .page-link {
+  color: var(--pet-text);
+  background: var(--pet-surface);
+  border-radius: 8px !important;
+  margin: 0 2px;
+  border-color: var(--pet-border);
+}
+
+.pet-pagination .page-item.active .page-link {
+  background: var(--pet-primary);
+  border-color: var(--pet-primary);
+  color: #fff;
+}
+
+/* Links de voltar e badge de espécie seguem a paleta do PetHouse */
+.btn-link {
+  color: var(--pet-link);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.btn-link:hover {
+  color: var(--pet-link-hover);
+  text-decoration: underline;
+}
+
+.pet-especie {
+  background: var(--pet-head);
+  color: var(--pet-text);
+  font-weight: 600;
+  font-size: 0.82rem;
+  border-radius: 8px;
+  padding: 0.35rem 0.7rem;
+}
+
+/* ---------- Responsivo ---------- */
+/* Tabela: botões só com ícone (o texto fica no título e no aria-label) */
+.pet-table .pet-action {
+  width: 36px;
+  padding: 0;
+}
+
+.pet-table .pet-action .rotulo {
+  display: none;
+}
+
+/* Cabeçalhos ordenáveis */
+.pet-sort {
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pet-sort:hover {
+  color: var(--pet-primary);
+}
+
+.pet-sort i {
+  font-size: 0.8rem;
+  opacity: 0.45;
+  vertical-align: 1px;
+}
+
+.pet-sort.ativo {
+  color: var(--pet-primary);
+}
+
+.pet-sort.ativo i {
+  opacity: 1;
+}
+
+html[data-bs-theme="dark"] .pet-sort.ativo,
+html[data-bs-theme="dark"] .pet-sort:hover {
+  color: var(--pet-icon);
+}
+
+@media (max-width: 1199.98px) {
+  .pet-action {
+    min-width: 36px;
+    padding: 0;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .pet-content {
+    padding: 16px;
+  }
+
+  .pet-hero {
+    padding: 20px;
+  }
+
+  .pet-hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .pet-hero .paw-lg {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .pet-topbar {
+    padding: 0 14px;
+  }
+
+  .pet-content {
+    padding: 10px;
+  }
+
+  .pet-card.p-3 {
+    padding: 0.6rem !important;
+  }
+
+  .pet-toast {
+    left: 12px;
+    right: 12px;
+    min-width: 0;
+    top: 84px;
+  }
+
+  .pet-idioma-btn {
+    min-width: 0;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  .pet-idioma-btn::after {
+    display: none;
+  }
+}
+
+/* ---------- Planos ---------- */
+.pet-plano {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background: var(--pet-surface);
+  border: 1px solid var(--pet-border);
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(31, 22, 64, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pet-plano:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(31, 22, 64, 0.14);
+}
+
+.pet-plano-destaque {
+  border: 2px solid var(--pet-link);
+}
+
+.pet-plano-selo {
+  position: absolute;
+  top: -12px;
+  right: 20px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--pet-link);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.pet-plano-nome {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.pet-plano-preco {
+  margin-bottom: 16px;
+}
+
+.pet-plano-valor {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--pet-link);
+  margin-right: 4px;
+}
+
+.pet-plano-lista li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 0.95rem;
+}
+
+.pet-plano-lista i {
+  color: #2e9e4f;
+}
+
+.pet-qrcode {
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--pet-border);
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(31, 22, 64, 0.1);
+  max-width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-plano,
+  .pet-plano:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Seletor de forma de pagamento */
+.pet-metodos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.pet-metodos > form {
+  display: flex;
+}
+
+.pet-metodo {
+  width: 100%;
+  height: 100%;
+  line-height: 1.2;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 10px;
+  border: 1px solid var(--pet-border);
+  border-radius: 14px;
+  background: var(--pet-surface);
+  color: var(--pet-text);
+  font-weight: 600;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.pet-metodo:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(31, 22, 64, 0.12);
+}
+
+.pet-metodo.ativo {
+  background: var(--pet-link);
+  border-color: var(--pet-link);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(31, 22, 64, 0.22);
+}
+
+.pet-metodo:disabled {
+  opacity: 0.6;
+}
+
+.pet-boleto-info {
+  padding: 12px 16px;
+  border: 1px solid var(--pet-border);
+  border-radius: 14px;
+  background: var(--pet-surface-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-metodo,
+  .pet-metodo:hover:not(:disabled) {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Selo de status do pagamento */
+.pet-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.pet-status.pendente {
+  background: #fff4cc;
+  color: #7a5200;
+  box-shadow: inset 0 0 0 1px #f5c542;
+}
+
+.pet-status.pago {
+  background: #dff5e6;
+  color: #1f6b3a;
+  box-shadow: inset 0 0 0 1px #86d19c;
+}
+
+.pet-status.pago i {
+  color: #2e9e4f;
+}
+
+/* Ponto que pulsa, indicando que o pagamento ainda pode chegar */
+.pet-status-ponto {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e8a400;
+  flex-shrink: 0;
+}
+
+.pet-status-ponto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #e8a400;
+  animation: pet-status-pulso 1.6s ease-out infinite;
+}
+
+@keyframes pet-status-pulso {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-status-ponto::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Nome do usuário no cabeçalho leva ao perfil */
+.pet-user-link {
+  color: inherit;
+  text-decoration: none;
+  padding: 4px 8px;
+  margin-left: -8px;
+  border-radius: 10px;
+  transition: background-color 0.15s ease;
+}
+
+.pet-user-link:hover,
+.pet-user-link:focus-visible {
+  background: var(--pet-surface-2);
+  color: var(--pet-link);
+}
+
+/* Avatar grande na tela de perfil */
+.pet-perfil-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pet-link);
+  color: #fff;
+  font-size: 2rem;
+  box-shadow: 0 6px 16px rgba(31, 22, 64, 0.2);
+}
