@@ -26,8 +26,8 @@
           <div><span>{{t 'tabela.tutor'}}</span>{{tutor}}</div>
           <div><span>{{t 'tabela.idade'}}</span>{{#if idade}}{{idade}} {{#if (eq idade 1)}}{{t 'tabela.ano'}}{{else}}{{t 'tabela.anos'}}{{/if}}{{else}}{{#if (eq idade 0)}}{{t 'tabela.filhote'}}{{else}}&mdash;{{/if}}{{/if}}</div>
           <div><span>{{t 'tabela.raca'}}</span>{{#if raca}}{{raca}}{{else}}&mdash;{{/if}}</div>
-          <div><span>{{t 'tabela.localizacao'}}</span>{{enderecoSimulado id}}</div>
           <div><span>{{t 'tabela.telefone'}}</span>{{#if telefone}}{{telefone}}{{else}}&mdash;{{/if}}</div>
+          <div class="pet-mcard-largo"><span>{{t 'tabela.localizacao'}}</span>{{enderecoSimulado id}}</div>
         </div>
 
         <div class="pet-mcard-actions">

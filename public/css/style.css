@@ -385,6 +385,26 @@ html[data-bs-theme="dark"] .pet-auth-body {
   padding: 24px 28px;
 }
 
+/* Celular: folga no fim da página para o botão do assistente não cobrir os últimos cartões */
+@media (max-width: 767.98px) {
+  .pet-content {
+    padding-bottom: 96px;
+  }
+}
+
+/* Spinner da busca fica sobre o botão, sem empurrar a largura dele */
+.pet-busca-acao {
+  position: relative;
+}
+
+.pet-busca-acao #carregando {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  margin-top: -0.5rem;
+  color: #fff;
+}
+
 /* Aviso flutuante (mensagens de sucesso e erro) */
 .pet-toast {
   position: fixed;
@@ -1352,6 +1372,11 @@ select.pet-search-input {
   gap: 6px 12px;
   font-size: 0.9rem;
   margin-top: 10px;
+}
+
+/* Localização ocupa a largura toda do cartão (endereço é longo) */
+.pet-mcard-largo {
+  grid-column: 1 / -1;
 }
 
 .pet-mcard-info span {
